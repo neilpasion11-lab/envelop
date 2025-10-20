@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>oy 💌</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffd6e8, #b2f0e3);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .envelope {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            background: #ffcad4;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: #ff9aae;
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            transition: transform 0.6s ease-in-out;
+            transform-origin: top;
+        }
+
+        .letter {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 60%;
+            background: #fff;
+            border-radius: 6px;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: all 1s ease;
+        }
+
+        .letter p {
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .opened .flap {
+            transform: rotateX(180deg);
+        }
+
+        .opened .letter {
+            top: -60%;
+            opacity: 1;
+        }
+
+        h2 {
+            color: #ff6f91;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 15px;
+            color: #444;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="letter">
+            <h2>💌 A message for you</h2>
+            <p id="message">You’re doing amazing, even when it feels hard. Keep going — I’m proud of you! 🌸</p>
+        </div>
+    </div>
+
+    <footer>Click the envelope to open 💖</footer>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const messages = [
+            'hoy lorie',
+            'bleh',
+            'AHHAHAHAHHAHHAHA',
+        ];
+
+        envelope.addEventListener('click', () => {
+            envelope.classList.toggle('opened');
+            const random = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById('message').textContent = random;
+        });
+    </script>
+</body>
+
+</html>
